@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedTrust Patholab</title>
+
+<style>
+
+#particleCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* behind everything */
+  pointer-events: none; /* allow clicks through */
+  
+  z-index: -1; /* above video, below hero content */
+  pointer-events: none; /* clicks go through */
+}
+
+
+  #bgCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* behind all content */
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background: linear-gradient(-45deg, #0d6efd, #6c63ff, #00c6ff, #00ff94);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  font-family: Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* HEADER */
+header{
+  position:fixed;
+  width:100%;
+  top:0;
+  background:white;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+  z-index:1000;
+}
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 8%;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  color:#0d6efd;
+}
+
+nav ul{
+  display:flex;
+  list-style:none;
+}
+
+nav ul li{
+  margin-left:20px;
+}
+
+nav ul li a{
+  text-decoration:none;
+  color:black;
+  font-weight:600;
+}
+
+.menu-btn{
+  display:none;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* HERO */
+.hero{
+  position: relative;
+  height:100vh;
+  background:url('./videos/lab.mp4') center/cover;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  padding:0 20px;
+  overflow: hidden;
+}
+
+
+.hero video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: 100%;
+  height: 100%;
+  z-index: 1; 
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+  filter: brightness(0.5); /* darken video for text readability */
+}
+
+.hero-content{
+  position: relative;
+  z-index: 1;
+  background: rgba(0,0,0,0.4); /* semi-transparent overlay */
+  padding: 40px;
+  border-radius: 10px;
+  text-align: center;
+
+}
+
+.hero h1{
+  font-size:32px;
+  margin-bottom:10px;
+}
+
+.hero p{
+  margin-bottom:20px;
+}
+
+.btn{
+  padding:10px 18px;
+  border:none;
+  background:#0d6efd;
+  color:white;
+  margin:5px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+}
+
+/* SECTIONS */
+section{
+  padding:80px 8%;
+}
+
+/* SERVICES */
+.services-grid, .tests-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 0 10px rgba(0,0,0,0.1);
+  transition:0.3s;
+  text-align: center;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+
+/* CONTACT */
+form{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  max-width:500px;
+  margin:auto;
+}
+
+input, textarea{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+}
+
+.success{
+  color:green;
+  text-align:center;
+  display:none;
+}
+
+/* FOOTER */
+footer{
+  background:#0d6efd;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+/*about us*/
+
+
+/* MOBILE */
+@media(max-width:768px){
+  nav ul{
+    display:none;
+    position:absolute;
+    top:60px;
+    left:0;
+    width:100%;
+    background:white;
+    flex-direction:column;
+    text-align:center;
+  }
+
+  nav ul li{
+    margin:10px 0;
+  }
+
+  .menu-btn{
+    display:block;
+  }
+}
+
+
+/* ===== PROFESSIONAL SECTION HEADINGS ===== */
+.section-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 800;
+  color: white;
+  position: relative;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+/* Underline animation effect */
+.section-title::after {
+  content: "";
+  width: 120px;
+  height: 4px;
+  background: white;
+  display: block;
+  margin: 10px auto 0;
+  border-radius: 5px;
+}
+
+/* Light glow effect */
+.section-title span {
+  color: #00ffcc;
+}
+
+
+.discount-banner {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  background: linear-gradient(90deg, #0d6efd, #00c6ff, #6c63ff);
+  padding: 18px 30px;
+  border-radius: 40px;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  z-index: 2;
+
+  /* Animations */
+  animation: floatBanner 3s ease-in-out infinite alternate, glow 2s ease-in-out infinite alternate;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.discount-banner span {
+  background: linear-gradient(90deg, #ffeb3b, #ff6f61, #ffeb3b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 22px;
+  font-weight: 900;
+  display: inline-block;
+  animation: shine 2s linear infinite;
+  text-transform: uppercase;
+}
+
+/* Floating animation */
+@keyframes floatBanner {
+  0% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-10px) rotate(-1deg); }
+  100% { transform: translateX(-50%) translateY(-5px) rotate(1deg); }
+}
+
+/* Glow effect */
+@keyframes glow {
+  0% { box-shadow: 0 0 10px rgba(13,110,253,0.6), 0 0 20px rgba(0,198,255,0.4); }
+  50% { box-shadow: 0 0 20px rgba(13,110,253,0.8), 0 0 30px rgba(0,198,255,0.6); }
+  100% { box-shadow: 0 0 10px rgba(13,110,253,0.6), 0 0 20px rgba(0,198,255,0.4); }
+}
+
+/* Text shine effect */
+@keyframes shine {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.discount-banner:hover {
+  transform: translateX(-50%) translateY(-5px) scale(1.05) rotate(-2deg);
+  box-shadow: 0 10px 35px rgba(0,198,255,0.7), 0 0 25px rgba(255,255,0,0.6);
+}
+
+
+
+
+/* Hero Book Test Button Stylish Animation */
+.hero-btn {
+  background: linear-gradient(90deg, #0d6efd, #00c6ff, #6c63ff);
+  background-size: 300% 100%;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 15px 35px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+  animation: gradientBGbtn 3s ease infinite, pulseBtn 2s infinite;
+}
+
+/* Gradient Animation */
+@keyframes gradientBGbtn {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Subtle Pulsing Effect */
+@keyframes pulseBtn {
+  0% { transform: scale(1); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+  50% { transform: scale(1.05); box-shadow: 0 12px 25px rgba(0,0,0,0.5); }
+  100% { transform: scale(1); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+}
+
+/* Hover Effects */
+.hero-btn:hover {
+  transform: scale(1.1) rotate(-1deg);
+  box-shadow: 0 15px 35px rgba(0,198,255,0.7), 0 0 25px rgba(255,255,255,0.5);
+  background: linear-gradient(90deg, #6c63ff, #00ff94, #0d6efd);
+  background-size: 300% 100%;
+}
+
+
+
+
+
+
+
+/* Floating WhatsApp Button */
+#whatsappButton {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10000;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#whatsappButton:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+#whatsappButton img {
+    width: 35px;
+    height: 35px;
+}
+
+
+
+
+
+
+
+
+
+
+</style>
+</head>
+
+<body>
+<canvas id="bgCanvas"></canvas>
+
+<header>
+  <div class="navbar">
+    <div class="logo">MedTrust Patholab</div>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+    <nav>
+      <ul id="menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#tests">Tests</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <video autoplay muted loop playsinline>
+    <source src="./videos/lab.mp4" type="video/mp4">
+    
+  </video>
+
+<!-- Particle Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <div class="hero-content">
+  <h1>Trusted Medical Laboratory for Accurate Reports</h1>
+  <p>Fast, reliable, and affordable diagnostic services.</p>
+  <button class="btn hero-btn">Book Test</button>
+
+</div>
+
+<!-- Discount Banner -->
+<div class="discount-banner">
+  Book a test now to avail <span>upto 20% off</span>!
+</div>
+
+
+
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <h2 class="section-title"><span>Our</span> Services</h2>
+  <div class="services-grid">
+
+    <div class="card">
+      <img src="./images/bloodtest.jpeg" alt="Blood Test" style="width:100%; height:150px; object-fit:cover; margin-bottom:10px; border-radius:10px;">
+      <h3>Blood Test</h3>
+      <p>Book your blood test today for quick results, trusted analysis, and complete care</p>
+      <button class="btn book-btn" data-service="Blood Test">Book Now</button>
+    </div>
+
+    <div class="card">
+      <img src="./images/diagnostic.jpeg" alt="Diagnostic Test" style="width:100%; height:150px; object-fit:cover; margin-bottom:10px; border-radius:10px;">
+      <h3>Diagnostic Test</h3>
+      <p>Accurate diagnostics for a healthier tomorrow- fast, reliable, and precise testing you can trust.</p>
+      <button class="btn book-btn" data-service="Diagnostic Test">Book Now</button>
+    </div>
+
+    <div class="card">
+      <img src="./images/bodytest.jpeg" alt="Full Body Checkup" style="width:100%; height:150px; object-fit:cover; margin-bottom:10px; border-radius:10px;">
+      <h3>Full Body Checkup</h3>
+      <p>Your health deserves attention. Get a comprehensive Full Body Checkup at reliable prices with trusted results</p>
+      <button class="btn book-btn" data-service="Full Body Checkup">Book Now</button>
+    </div>
+
+    <div class="card">
+      <img src="./images/patient.jpeg" alt="Patient Consultation" style="width:100%; height:150px; object-fit:cover; margin-bottom:10px; border-radius:10px;">
+      <h3>Patient Consultation</h3>
+      <p>Get expert patient consultation with personalized care, clear guidance, and trusted medical advice.</p>
+      <button class="btn book-btn" data-service="Patient Consultation">Book Now</button>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- BOOKING MODAL -->
+<div id="bookingModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:2000;">
+  <div style="background:white; padding:30px; border-radius:10px; max-width:400px; width:90%; position:relative;">
+    <span id="closeModal" style="position:absolute; top:10px; right:15px; font-size:22px; cursor:pointer;">&times;</span>
+    <h3 style="text-align:center; margin-bottom:20px;">Book Service</h3>
+    <form id="bookingForm">
+      <input type="text" id="bookingName" placeholder="Your Name" required>
+      <input type="email" id="bookingEmail" placeholder="Your Email" required>
+      <input type="tel" id="bookingPhone" placeholder="Your Phone" required>
+      <input type="text" id="bookingService" readonly style="background:#f0f0f0; margin-bottom:10px; padding:10px;">
+      <button class="btn" type="submit">Submit</button>
+    </form>
+    <p class="success" id="bookingSuccess" style="display:none; color:green; text-align:center; margin-top:10px;">Your booking request has been submitted!</p>
+  </div>
+</div>
+
+<!-- TESTS -->
+<section id="tests">
+  <h2 class="section-title"><span>Popular</span> Tests</h2>
+  <div class="tests-grid">
+
+    <div class="card">
+      <img src="./images/cbc.jpeg" alt="CBC" style="width:100%; height: 150px; object-fit: cover; margin-bottom: 10px; border-radius: 10px;">
+      <h3>CBC (Complete Blood Count)</h3>
+      <button class="btn book-btn" data-service="CBC (Complete Blood Count)">Book Now</button>
+    </div>
+    <div class="card">
+      <img src="./images/bloodsugar.jpeg" alt="Blood Sugar" style="width:100%; height: 150px; object-fit: cover; margin-bottom: 10px; border-radius: 10px;">
+      <h3>Blood Sugar Test</h3>
+      <button class="btn book-btn" data-service="Blood Sugar Test">Book Now</button>
+    </div>
+    <div class="card">
+      <img src="./images/lipidprofile.jpeg" alt="Lipid Profile" style="width:100%; height: 150px; object-fit: cover; margin-bottom: 10px; border-radius: 10px;">
+      <h3>Lipid Profile</h3>
+      <button class="btn book-btn" data-service="Lipid Profile">Book Now</button>
+    </div>
+    <div class="card">
+      <img src="./images/thyroidprofile.jpeg" alt="Thyroid Profile" style="width:100%; height: 150px; object-fit: cover; margin-bottom: 10px; border-radius: 10px;">
+      <h3>Thyroid Profile</h3>
+      <button class="btn book-btn" data-service="Thyroid Profile">Book Now</button>
+    </div>
+    <div class="card">
+      <img src="./images/liver.jpeg" alt="Liver Function Test" style="width:100%; height: 150px; object-fit: cover; margin-bottom: 10px; border-radius: 10px;">
+      <h3>Liver Function Test</h3>
+      <button class="btn book-btn" data-service="Liver Function Test">Book Now</button>
+    </div>
+    <div class="card">
+      <img src="./images/kidney.jpeg" alt="Kidney Profile" style="width:100%; height: 150px; object-fit: cover; margin-bottom: 10px; border-radius: 10px;">
+      <h3>Kidney Profile</h3>
+      <button class="btn book-btn" data-service="Kidney Profile">Book Now</button>
+    </div>
+    <div class="card">
+      <img src="./images/body.jpeg" alt="Whole Body Package" style="width:100%; height: 150px; object-fit: cover; margin-bottom: 10px; border-radius: 10px;">
+      <h3>Whole Body Package</h3>
+      <button class="btn book-btn" data-service="Whole Body Package">Book Now</button>
+    </div>
+    <div class="card">
+      <img src="./images/test.jpeg" alt="And Many More Test..." style="width:100%; height: 150px; object-fit: cover; margin-bottom: 10px; border-radius: 10px;">
+      <h3>Delivering accurate results with advanced testing technology.</h3>
+  
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+ 
+ <section id="about">
+  <h2 class="section-title"><span>About</span> Us</h2>
+  <div class="about-content" style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center; align-items:flex-start;">
+
+    <!-- Images -->
+    <div class="about-images" style="flex:1 1 300px; display:flex; flex-direction:column; gap:15px;">
+      <img src="./images/about1.jpeg" alt="Lab 1" style="width:100%; border-radius:10px; object-fit:cover; height:200px;">
+      <img src="./images/about2.jpeg" alt="Lab 2" style="width:100%; border-radius:10px; object-fit:cover; height:200px;">
+      <img src="./images/about3.jpeg" alt="Lab 3" style="width:100%; border-radius:10px; object-fit:cover; height:200px;">
+    </div>
+
+    <!-- Text -->
+    <div class="about-text" style="flex:1 1 400px; display:flex; flex-direction:column; gap:15px;">
+      <h3>
+        MedTrust Patholab has been delivering accurate, reliable, and timely medical  diagnostic services since 2022. Our laboratory is supported by a team of certified and experienced professionals who are committed to maintaining the highest standards of quality and precision. By using modern diagnostic technology, we ensure dependable results that patients and doctors can trust.
+      </h3><br><br>
+      <h3>We are proud to partner with Redcliffe Laboratories, enabling us to expand our diagnostic capabilities and offer a wider range of advanced tests. This collaboration strengthens our mission to provide accessible, affordable, and efficient healthcare services.</h3><br><br>
+      <h3>
+        Our mission is to provide fast, trustworthy, and affordable diagnostic services while maintaining the highest standards of patient care. With advanced equipment, strict quality control, and a patient-centric approach, MedTrust Patholab strives to make healthcare simpler, safer, and more reliable for everyone.
+      </h3><br><br>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  
+  <form id="contactForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="email" id="email" placeholder="Your Email" required>
+    <input type="tel" id="phone" placeholder="Your Phone" required>
+
+    <!-- Service selection dropdown -->
+    <select id="service" required>
+      <option value="">Select a Service</option>
+      <option value="Blood Test">Blood Test</option>
+      <option value="Diagnostic Test">Diagnostic Test</option>
+      <option value="Full Body Checkup">Full Body Checkup</option>
+      <option value="Patient Consultation">Patient Consultation</option>
+    </select>
+
+    <!-- New Comments Field -->
+    <textarea id="comments" placeholder="Your Comments or Message" rows="4"></textarea>
+
+
+    <button class="btn" type="submit">Submit</button>
+  </form>
+
+  <p class="success" id="successMsg">Your request has been submitted successfully!</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Address: Sastrinagar, Bhubaneswar, India</p>
+  <p>Call: +91 8249349905 | Email: Medtrust23@gmail.com</p>
+  <p>WhatsApp: 8249349905 </p>
+</footer>
+
+
+
+<!-- Floating WhatsApp Button -->
+<div id="whatsappButton">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</div>
+
+
+
+
+<script>
+
+// Form Validation
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let service = document.getElementById("service").value;
+  let comments = document.getElementById("comments").value.trim();
+
+  if(name === "" || email === "" || phone === "" || service === ""){
+    alert("Please fill all fields and select a service");
+    return;
+  }
+
+  // Optionally: include comments in success message or log
+  console.log("Comments:", comments);
+
+  document.getElementById("successMsg").style.display = "block";
+  this.reset();
+
+  setTimeout(() => {
+    document.getElementById("successMsg").style.display = "none";
+  }, 3000);
+});
+
+
+// Modal Functionality
+const modal = document.getElementById("bookingModal");
+const closeModal = document.getElementById("closeModal");
+const bookingServiceInput = document.getElementById("bookingService");
+
+// Open modal on Book Now click
+document.querySelectorAll(".book-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    bookingServiceInput.value = btn.getAttribute("data-service");
+    modal.style.display = "flex";
+  });
+});
+
+// Close modal
+closeModal.addEventListener("click", () => {
+  modal.style.display = "none";
+});
+
+// Close modal when clicking outside the form
+window.addEventListener("click", (e) => {
+  if(e.target === modal){
+    modal.style.display = "none";
+  }
+});
+
+// Hero Book Test button functionality
+document.querySelector(".hero .btn").addEventListener("click", () => {
+    // Get all services from the website
+    const allServices = Array.from(document.querySelectorAll(".book-btn[data-service]"))
+        .map(btn => btn.getAttribute("data-service"))
+        .filter((value, index, self) => self.indexOf(value) === index); // remove duplicates
+
+    // Clear current bookingService input
+    bookingServiceInput.replaceWith(document.createElement("select"));
+    const newSelect = document.querySelector("#bookingModal select") || document.querySelector("select");
+    newSelect.id = "bookingService";
+    newSelect.style.width = "100%";
+    newSelect.style.padding = "10px";
+    newSelect.style.marginBottom = "10px";
+
+    // Add default option
+    const defaultOption = document.createElement("option");
+    defaultOption.value = "";
+    defaultOption.textContent = "Select a Test";
+    newSelect.appendChild(defaultOption);
+
+    // Add all services as options
+    allServices.forEach(service => {
+        const option = document.createElement("option");
+        option.value = service;
+        option.textContent = service;
+        newSelect.appendChild(option);
+    });
+
+    modal.style.display = "flex";
+});
+
+// Booking form submission
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const name = document.getElementById("bookingName").value.trim();
+  const email = document.getElementById("bookingEmail").value.trim();
+  const phone = document.getElementById("bookingPhone").value.trim();
+  const service = bookingServiceInput.value;
+
+  if(!name || !email || !phone || !service){
+    alert("Please fill all fields");
+    return;
+  }
+
+  document.getElementById("bookingSuccess").style.display = "block";
+  this.reset();
+
+  setTimeout(() => {
+    modal.style.display = "none";
+    document.getElementById("bookingSuccess").style.display = "none";
+  }, 2000);
+});
+
+// Particle effect for entire page
+const canvas = document.getElementById('particleCanvas');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas(); // initial size
+
+let particlesArray = [];
+
+class Particle {
+  constructor(){
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2 + 1;
+    this.speedX = Math.random() * 0.5 - 0.25;
+    this.speedY = Math.random() * 0.5 - 0.25;
+  }
+  update(){
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if(this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+    if(this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+  }
+  draw(){
+    ctx.fillStyle = 'rgba(255,255,255,0.3)';
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+    ctx.fill();
+  }
+}
+
+function initParticles(){
+  particlesArray = [];
+  for(let i = 0; i < 80; i++){
+    particlesArray.push(new Particle());
+  }
+}
+
+function animateParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particlesArray.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animateParticles);
+}
+
+initParticles();
+animateParticles();
+
+
+// about us
+
+
+
+
+
+
+
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const name = document.getElementById("bookingName").value.trim();
+  const email = document.getElementById("bookingEmail").value.trim();
+  const phone = document.getElementById("bookingPhone").value.trim();
+  const service = document.getElementById("bookingService").value;
+
+  if(!name || !email || !phone || !service){
+    alert("Please fill all fields");
+    return;
+  }
+
+  // Owner WhatsApp number (include country code, no +)
+  const whatsappNumber = "918249349905";
+
+  // Create message
+  const message = encodeURIComponent(
+    `New Test Booking from Website:\n\n` +
+    `Name: ${name}\n` +
+    `Email: ${email}\n` +
+    `Phone: ${phone}\n` +
+    `Service: ${service}`
+  );
+
+  // Open WhatsApp chat
+  const whatsappURL = `https://wa.me/${whatsappNumber}?text=${message}`;
+  window.open(whatsappURL, "_blank");
+
+  // Optional: show success message on site
+  document.getElementById("bookingSuccess").style.display = "block";
+  this.reset();
+
+  setTimeout(() => {
+    document.getElementById("bookingSuccess").style.display = "none";
+  }, 3000);
+});
+
+
+
+
+
+
+
+
+
+// WhatsApp Floating Button
+const whatsappButton = document.getElementById("whatsappButton");
+const whatsappNumber = "918249349905"; // Replace with your WhatsApp number
+
+whatsappButton.addEventListener("click", () => {
+    const message = encodeURIComponent("Hello! I want to contact MedTrust Patholab.");
+    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${message}`;
+    window.open(whatsappURL, "_blank");
+});
+
+
+
+
+
+
+
+</script>
+
+</body>
+</html>
